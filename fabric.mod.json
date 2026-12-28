@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pacehud",
+  "version": "1.0.0",
+  "name": "PaceHUD",
+  "description": "Custom FPS, sprint key and sprint movement display.",
+  "authors": [
+    "worldw1"
+  ],
+  "environment": "client",
+  "license": "All Rights Reserved",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "entrypoints": {
+    "client": [
+      "dev.worldw1.pacehud.PaceHUD"
+    ]
+  }
+}
