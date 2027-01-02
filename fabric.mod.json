@@ -19,5 +19,10 @@
     "client": [
       "dev.worldw1.pacehud.PaceHUD"
     ]
+  },
+  "icon": "icon.png",
+  "contact": {
+    "sources": "https://github.com/worldw1/PaceHUD",
+    "issues": "https://github.com/worldw1/PaceHUD/issues"
   }
 }
