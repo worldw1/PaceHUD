@@ -46,7 +46,7 @@ public final class PaceHUD implements ClientModInitializer {
         });
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("pacehud","readout"),(gui,time)->{
             var mc=Minecraft.getInstance();
-            if(mc.player==null || mc.options.hideGui || (!fps && !sprint)) return;
+            if(mc.player==null || mc.screen!=null || mc.player.isSpectator() || mc.options.hideGui || (!fps && !sprint)) return;
             var text=new java.util.StringJoiner("  |  ");
             if(fps) text.add(average ? stats.average()+" avg FPS" : mc.getFps()+" FPS");
             if(sprint) {
