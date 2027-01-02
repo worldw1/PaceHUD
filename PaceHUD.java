@@ -22,6 +22,7 @@ public final class PaceHUD implements ClientModInitializer {
         config.setProperty("fps","true"); config.setProperty("sprint","true");
         config.setProperty("background","true");
         config.setProperty("average","false");
+        config.setProperty("warnBelow","0");
         try {
             if (Files.exists(path)) {
                 try(var input=Files.newInputStream(path)) { config.load(input); }
@@ -31,6 +32,7 @@ public final class PaceHUD implements ClientModInitializer {
         } catch (IOException | IllegalArgumentException error) {
             System.err.println("PaceHUD config: "+error.getMessage());
         }
+        int warnBelow=number("warnBelow",0);
         int color=0xff000000 | number("color",0x78e9ce);
         int left=number("x",8), top=number("y",8);
         boolean fps=Boolean.parseBoolean(config.getProperty("fps"));
@@ -58,7 +60,7 @@ public final class PaceHUD implements ClientModInitializer {
             int x=Math.max(4,Math.min(left,gui.guiWidth()-width-4));
             int y=Math.max(4,Math.min(top,gui.guiHeight()-13));
             if(background) gui.fill(x-4,y-3,x+width+4,y+11,0xb5101520);
-            gui.drawString(mc.font,line,x,y,color,true);
+            gui.drawString(mc.font,line,x,y,fps && (average?stats.average():mc.getFps())<warnBelow ? 0xffff806e : color,true);
         });
     }
 }
