@@ -21,6 +21,7 @@ public final class PaceHUD implements ClientModInitializer {
         config.setProperty("x","8"); config.setProperty("y","8");
         config.setProperty("fps","true"); config.setProperty("sprint","true");
         config.setProperty("background","true");
+        config.setProperty("average","false");
         try {
             if (Files.exists(path)) {
                 try(var input=Files.newInputStream(path)) { config.load(input); }
@@ -35,11 +36,17 @@ public final class PaceHUD implements ClientModInitializer {
         boolean fps=Boolean.parseBoolean(config.getProperty("fps"));
         boolean sprint=Boolean.parseBoolean(config.getProperty("sprint"));
         boolean background=Boolean.parseBoolean(config.getProperty("background"));
+        boolean average=Boolean.parseBoolean(config.getProperty("average"));
+        FrameStats stats=new FrameStats();
+        if(average && fps) net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc->{
+            if(mc.player==null)stats.clear();
+            else if(mc.player.tickCount%5==0)stats.add(mc.getFps());
+        });
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("pacehud","readout"),(gui,time)->{
             var mc=Minecraft.getInstance();
             if(mc.player==null || mc.options.hideGui || (!fps && !sprint)) return;
             var text=new java.util.StringJoiner("  |  ");
-            if(fps) text.add(mc.getFps()+" FPS");
+            if(fps) text.add(average ? stats.average()+" avg FPS" : mc.getFps()+" FPS");
             if(sprint) {
                 boolean toggle=mc.options.toggleSprint().get();
                 String key=mc.options.keySprint.isDown() ? "ON":"OFF";
