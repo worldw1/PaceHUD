@@ -6,6 +6,12 @@ Custom FPS, sprint key and sprint movement display.
 
 [Download PaceHUD 1.0.0](https://github.com/worldw1/PaceHUD/raw/main/PaceHUD-1.0.0.jar) · Minecraft Java 1.21.11 · Fabric · Java 21
 
+## New options
+
+Set average=true for the average of up to 20 samples taken five client ticks apart. Set warnBelow=60 to tint the readout below 60 FPS. The default is 0, which disables this warning. Menus and spectator mode hide the readout.
+
+Edit the config while Minecraft is closed. Existing installations can add the settings manually. Restart to apply.
+
 ## Install
 
 Install Fabric Loader 0.18.4 or newer and [Fabric API for 1.21.11](https://modrinth.com/mod/fabric-api/versions?g=1.21.11). Put the linked JAR and Fabric API into your instance's mods folder. Launch the Fabric profile. Client only.
